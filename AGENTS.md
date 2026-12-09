@@ -297,3 +297,14 @@ Real entity IDs for this installation are documented in `AGENTS.local.md` on the
 - Room-specific automations are shown in both the room view and the global Automations tab.
 - Vivax LED switch entity pattern: `switch.midea_ac_<device_id>_display`.
 - Vivax sound/beep: not supported by Midea AC LAN integration.
+
+---
+
+## NAS Access
+
+For any task involving the NAS, QNAP tools, SSH, SMB shares, or Home Assistant on the NAS, first read `\\<nas-host>\Public\HomeAssistantConfig\AGENTS.local.md` (private paths, entity IDs, installation details).
+
+- **QNAP NAS MCP tools** — file listing, system info, logs, shared folders
+- **SMB mount** — credentials in a local, uncommitted `nas.json` (`smb_user` / `smb_password`); mount `\\<host>\Public` as drive Z
+- **SSH via plink** — `plink.exe -pw <smb_password> -l <smb_user> <host>`; same credentials; use for docker and shell operations
+- **Docker binary on NAS** — `/share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker`
